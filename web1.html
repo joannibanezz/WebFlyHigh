@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FLYHIGH SL — Drones para alta tensión</title>
+  <meta name="description" content="FLYHIGH desarrolla drones industriales para reparación y extinción en líneas de alta tensión. Seguridad, innovación y eficiencia." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2e;
+      --muted:#9fb0d0;
+      --text:#eaf0ff;
+      --brand:#4aa3ff;
+      --brand2:#64ffc6;
+      --line: rgba(255,255,255,.08);
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; padding:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background: radial-gradient(1200px 700px at 15% 5%, rgba(74,163,255,.22), transparent 60%), radial-gradient(900px 600px at 85% 10%, rgba(100,255,198,.15), transparent 55%), var(--bg); color:var(--text); }
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:0 18px; }
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 25px rgba(74,163,255,.25);
+      position:relative;
+    }
+    .logo:after{
+      content:""; position:absolute; inset:9px; border-radius:7px;
+      border:2px solid rgba(11,18,32,.85);
+    }
+    nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:16px; align-items:center; }
+    nav a{ color: rgba(234,240,255,.9); font-size:14px; padding:8px 10px; border-radius:12px; }
+    nav a:hover{ background: rgba(255,255,255,.06); }
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:14px; border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text); font-weight:650; font-size:14px;
+    }
+    .btn:hover{ background: rgba(255,255,255,.08); }
+    .btn.primary{
+      border: 1px solid rgba(74,163,255,.35);
+      background: linear-gradient(135deg, rgba(74,163,255,.22), rgba(100,255,198,.14));
+      box-shadow: 0 12px 30px rgba(74,163,255,.14);
+    }
+
+    /* Hero */
+    .hero{ padding:64px 0 24px; }
+    .hero-grid{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:22px;
+      align-items:stretch;
+    }
+    .h1{
+      font-size:46px; line-height:1.05; margin:0 0 14px;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      font-size:16px; color: rgba(234,240,255,.78); line-height:1.6;
+      margin:0 0 18px;
+      max-width: 60ch;
+    }
+    .pillrow{ display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 22px; }
+    .pill{
+      font-size:12.5px; color: rgba(234,240,255,.85);
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      padding:8px 10px; border-radius:999px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card{ padding:18px; display:flex; flex-direction:column; gap:14px; }
+    .statgrid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    .stat{ padding:14px; border-radius:16px; border:1px solid var(--line); background: rgba(15,26,46,.45); }
+    .stat b{ display:block; font-size:18px; margin-bottom:4px; }
+    .stat span{ color: rgba(234,240,255,.7); font-size:13px; }
+
+    /* Sections */
+    section{ padding:52px 0; }
+    .section-title{
+      font-size:26px; margin:0 0 10px; letter-spacing:-.2px;
+    }
+    .section-desc{ margin:0 0 18px; color: rgba(234,240,255,.75); line-height:1.6; max-width: 80ch; }
+    .grid3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+    .grid2{ display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }
+    .tile{ padding:18px; border-radius: var(--radius); border:1px solid var(--line); background: rgba(15,26,46,.38); }
+    .tile h3{ margin:0 0 8px; font-size:16px; }
+    .tile p{ margin:0; color: rgba(234,240,255,.73); line-height:1.55; font-size:14px; }
+
+    /* Pricing */
+    .pricing{
+      display:grid; grid-template-columns: 1.05fr .95fr; gap:14px;
+      align-items:stretch;
+    }
+    .pricebox{ padding:20px; }
+    .price{
+      font-size:34px; font-weight:860; margin:6px 0 8px; letter-spacing:-.4px;
+    }
+    .small{ color: rgba(234,240,255,.7); font-size:13px; line-height:1.5; }
+    .list{ margin:14px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 12px; border-radius:14px;
+      border:1px solid var(--line); background: rgba(255,255,255,.04);
+      font-size:14px; color: rgba(234,240,255,.82);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      margin-top:4px; flex:0 0 auto;
+    }
+
+    /* Contact */
+    .contact{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    form{ display:flex; flex-direction:column; gap:10px; }
+    label{ font-size:13px; color: rgba(234,240,255,.8); }
+    input, textarea, select{
+      width:100%;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color: var(--text);
+      border-radius:14px;
+      padding:12px 12px;
+      outline:none;
+      font-size:14px;
+    }
+    textarea{ min-height:110px; resize:vertical; }
+    .formrow{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    .note{
+      font-size:13px; color: rgba(234,240,255,.7); line-height:1.5;
+    }
+
+    footer{
+      border-top:1px solid var(--line);
+      padding:22px 0 36px;
+      color: rgba(234,240,255,.7);
+      font-size:13px;
+    }
+
+    /* Mobile */
+    .menu-btn{ display:none; }
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .grid2{ grid-template-columns: 1fr; }
+      .pricing{ grid-template-columns: 1fr; }
+      .contact{ grid-template-columns: 1fr; }
+      nav ul{ display:none; }
+      .menu-btn{ display:inline-flex; }
+      .h1{ font-size:38px; }
+    }
+    .mobile-menu{
+      display:none;
+      padding:0 0 14px;
+    }
+    .mobile-menu a{
+      display:block;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      margin-top:10px;
+      font-size:14px;
+    }
+    .mobile-menu a:hover{ background: rgba(255,255,255,.08); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            FLYHIGH <span style="color:rgba(234,240,255,.65); font-weight:700;">SL</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <ul>
+            <li><a href="#producto">Producto</a></li>
+            <li><a href="#precio">Precio</a></li>
+            <li><a href="#distribucion">Distribución</a></li>
+            <li><a href="#rsc">RSC</a></li>
+            <li><a href="#equipo">Equipo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="cta">
+          <a class="btn menu-btn" href="#menu" id="menuToggle">Menú</a>
+          <a class="btn" href="https://instagram.com/flyhighsl" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn primary" href="#contacto">Solicitar demostración</a>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+        <a href="#producto">Producto</a>
+        <a href="#precio">Precio</a>
+        <a href="#distribucion">Distribución</a>
+        <a href="#rsc">RSC</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1 class="h1">Drones industriales para trabajar donde una persona no debería estar</h1>
+          <p class="sub">
+            FLYHIGH desarrolla el FH1, un dron modular diseñado para reparar, inspeccionar y actuar ante incidentes en líneas de alta tensión,
+            reduciendo riesgos laborales y mejorando la eficiencia operativa.
+          </p>
+
+          <div class="pillrow" aria-label="Pilares">
+            <span class="pill">Seguridad laboral</span>
+            <span class="pill">Intervención remota</span>
+            <span class="pill">Módulos intercambiables</span>
+            <span class="pill">Solución B2B</span>
+          </div>
+
+          <div class="cta" style="margin-top:10px;">
+            <a class="btn primary" href="#contacto">Pedir demostración</a>
+            <a class="btn" href="#producto">Ver el FH1</a>
+          </div>
+
+          <p class="small" style="margin-top:16px;">
+            Lema de marca: “Porque electrocutarse ya no está de moda.”
+          </p>
+        </div>
+
+        <aside class="card hero-card" aria-label="Resumen">
+          <div class="statgrid">
+            <div class="stat">
+              <b>FH1</b>
+              <span>Dron modular de intervención</span>
+            </div>
+            <div class="stat">
+              <b>30.000 € + IVA</b>
+              <span>Dron + 1 módulo a elegir</span>
+            </div>
+            <div class="stat">
+              <b>B2B</b>
+              <span>Eléctricas, contratistas y renovables</span>
+            </div>
+            <div class="stat">
+              <b>Exclusivo</b>
+              <span>Venta directa con visita a fábrica</span>
+            </div>
+          </div>
+
+          <div class="tile" style="margin-top:2px;">
+            <h3>¿Qué problema resolvemos?</h3>
+            <p>
+              Eliminamos exposición directa del técnico en tareas peligrosas de alta tensión mediante intervención aérea controlada desde tierra.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="producto">
+      <h2 class="section-title">Producto</h2>
+      <p class="section-desc">
+        El FH1 es un dron industrial pensado para entornos de alta tensión. Su arquitectura modular permite adaptar la misión a cada necesidad:
+        reparación, inspección y actuación ante incidencias. El control se realiza desde tierra con visión en tiempo real.
+      </p>
+
+      <div class="grid3">
+        <div class="tile">
+          <h3>FH1 — Plataforma aislada</h3>
+          <p>
+            Estructura robusta y preparada para operaciones técnicas, priorizando aislamiento, estabilidad y seguridad en maniobras cercanas a infraestructura eléctrica.
+          </p>
+        </div>
+        <div class="tile">
+          <h3>Módulos intercambiables</h3>
+          <p>
+            Cambia el módulo según la tarea. Esto reduce costes de adquisición, mejora la flexibilidad y acelera la respuesta en campo.
+          </p>
+        </div>
+        <div class="tile">
+          <h3>Operación remota</h3>
+          <p>
+            El técnico opera desde el suelo. Se minimiza el riesgo y se reduce el tiempo de intervención en escenarios complejos o de difícil acceso.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:14px;">
+        <div class="tile">
+          <h3>Módulo de reparación</h3>
+          <p>
+            Solución para tareas técnicas: medición, corte y soldadura mediante herramienta asociada al módulo.
+          </p>
+        </div>
+        <div class="tile">
+          <h3>Módulo de extinción</h3>
+          <p>
+            Depósito y sistema de aplicación de CO₂ para intervención en conatos de incendio en elementos de la línea o entorno inmediato.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="precio">
+      <h2 class="section-title">Precio</h2>
+      <p class="section-desc">
+        El precio se fija en base al valor aportado: reducción del riesgo humano, eficiencia operativa y especialización técnica. Se aplica un posicionamiento de
+        prestigio y una estrategia de lanzamiento orientada a innovación.
+      </p>
+
+      <div class="pricing">
+        <div class="card pricebox">
+          <div class="small">Pack de entrada</div>
+          <div class="price">30.000 € + IVA</div>
+          <div class="small">
+            Incluye dron FH1, un módulo a elegir (soldadura, extinción u otros disponibles) y la herramienta correspondiente.
+          </div>
+
+          <ul class="list" aria-label="Incluye">
+            <li><span class="dot" aria-hidden="true"></span>Plataforma FH1 lista para operación</li>
+            <li><span class="dot" aria-hidden="true"></span>1 módulo a elegir + herramienta asociada</li>
+            <li><span class="dot" aria-hidden="true"></span>Formación inicial y protocolo de seguridad</li>
+            <li><span class="dot" aria-hidden="true"></span>Soporte técnico y mantenimiento planificado (opcional)</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3>Comparativa orientativa</h3>
+          <p>
+            En el mercado existen drones industriales genéricos para inspección y mapeo con rangos inferiores, y soluciones de alta gama con precios superiores.
+            El FH1 se sitúa en un punto intermedio-alto justificado por la especialización en intervención y la reducción de riesgo humano.
+          </p>
+          <p class="small" style="margin-top:12px;">
+            Nota: el coste final puede variar por configuración de módulos, formación ampliada, mantenimiento y servicios adicionales.
+          </p>
+          <a class="btn primary" href="#contacto" style="margin-top:14px;">Solicitar presupuesto</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="distribucion">
+      <h2 class="section-title">Distribución</h2>
+      <p class="section-desc">
+        Distribución directa y exclusiva. El primer contacto se realiza online y el proceso de compra continúa con una atención privada y personalizada,
+        incluyendo visita a fábrica para conocer el proceso de fabricación, el equipo técnico y los protocolos de seguridad.
+      </p>
+
+      <div class="grid3">
+        <div class="tile">
+          <h3>Canal directo</h3>
+          <p>
+            Sin intermediarios. Control total del proceso comercial y técnico: demostración, configuración, entrega y formación.
+          </p>
+        </div>
+        <div class="tile">
+          <h3>Contacto por web</h3>
+          <p>
+            Recibimos solicitudes y coordinamos una cita en nuestras oficinas para presentar el FH1, módulos y proceso de fabricación.
+          </p>
+        </div>
+        <div class="tile">
+          <h3>Distribución exclusiva</h3>
+          <p>
+            Venta a clientes seleccionados y con soporte especializado. Protege la calidad del servicio, el prestigio y la seguridad operativa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsc">
+      <h2 class="section-title">RSC y compromiso</h2>
+      <p class="section-desc">
+        La responsabilidad social corporativa de FLYHIGH se centra en la prevención de riesgos laborales, la mejora de la seguridad en el sector eléctrico
+        y la transparencia con el cliente mediante visitas guiadas, trazabilidad del producto y formación.
+      </p>
+
+      <div class="grid2">
+        <div class="tile">
+          <h3>Seguridad por diseño</h3>
+          <p>
+            El producto está concebido para reducir la exposición humana. La tecnología se aplica para proteger a los técnicos y mejorar el entorno laboral.
+          </p>
+        </div>
+        <div class="tile">
+          <h3>Transparencia y confianza</h3>
+          <p>
+            El cliente conoce el proceso de fabricación y a nuestro equipo técnico. Esto refuerza la fidelización y garantiza un uso responsable del sistema.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo">
+      <h2 class="section-title">Equipo</h2>
+      <p class="section-desc">
+        FLYHIGH está impulsada por un equipo técnico centrado en automatización, innovación y seguridad eléctrica.
+      </p>
+
+      <div class="grid3">
+        <div class="tile">
+          <h3>Joan Ibáñez</h3>
+          <p>Co-fundador. Enfoque en innovación y desarrollo de soluciones técnicas.</p>
+        </div>
+        <div class="tile">
+          <h3>Sisco Navarro</h3>
+          <p>Co-fundador. Coordinación operativa, procesos y calidad.</p>
+        </div>
+        <div class="tile">
+          <h3>Hugo Minaya</h3>
+          <p>Co-fundador. Tecnología aplicada y visión de automatización.</p>
+        </div>
+      </div>
+
+      <div class="tile" style="margin-top:14px;">
+        <h3>Localización</h3>
+        <p>
+          Polígono El Oliveral, Calle C, 27, Riba-roja del Turia (Valencia).
+        </p>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2 class="section-title">Contacto y demostraciones</h2>
+      <p class="section-desc">
+        Solicita una demostración del FH1. Te contactaremos para agendar una visita y presentar el proceso completo de fabricación y operación.
+      </p>
+
+      <div class="contact">
+        <div class="tile">
+          <h3>Solicitar información</h3>
+          <form id="leadForm">
+            <div class="formrow">
+              <div>
+                <label for="name">Nombre y apellidos</label>
+                <input id="name" name="name" placeholder="Tu nombre" required />
+              </div>
+              <div>
+                <label for="company">Empresa</label>
+                <input id="company" name="company" placeholder="Nombre de la empresa" required />
+              </div>
+            </div>
+
+            <div class="formrow">
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="correo@empresa.com" required />
+              </div>
+              <div>
+                <label for="need">Interés principal</label>
+                <select id="need" name="need" required>
+                  <option value="" disabled selected>Selecciona una opción</option>
+                  <option>Reparación en alta tensión</option>
+                  <option>Extinción / respuesta a incidencias</option>
+                  <option>Inspección / diagnóstico</option>
+                  <option>Información general</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" placeholder="Cuéntanos tu caso de uso, zona de actuación y tipo de infraestructura."></textarea>
+            </div>
+
+            <button class="btn primary" type="submit">Enviar solicitud</button>
+            <div class="note" id="formNote">
+              Este formulario es una demo. Para conectarlo a correo o CRM, enlaza la acción del formulario a tu backend (o a servicios como Formspree, Zapier, etc.).
+            </div>
+          </form>
+        </div>
+
+        <div class="tile">
+          <h3>Redes y contacto directo</h3>
+          <p class="small">
+            Instagram: <a href="https://instagram.com/flyhighsl" target="_blank" rel="noopener">@flyhighsl</a><br/>
+            Atención comercial: ventas@flyhighsl.com (ejemplo)<br/>
+            Teléfono: +34 600 000 000 (ejemplo)
+          </p>
+
+          <div class="tile" style="margin-top:14px;">
+            <h3>Qué verás en la visita</h3>
+            <p>
+              Presentación del FH1 y módulos, demostración de operación, explicación de procesos, equipo técnico y políticas de seguridad y RSC.
+            </p>
+          </div>
+
+          <div class="tile" style="margin-top:14px;">
+            <h3>Propuesta de valor</h3>
+            <p>
+              Reducimos exposición al riesgo, mejoramos tiempos de intervención y aportamos una solución modular adaptable a distintas necesidades del sector eléctrico.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <b style="color:rgba(234,240,255,.9)">FLYHIGH SL</b><br/>
+          Tecnología aérea aplicada a alta tensión
+        </div>
+        <div>
+          <a class="btn" href="#inicio">Volver arriba</a>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        © <span id="year"></span> FLYHIGH SL. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año automático
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const toggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("mobileMenu");
+    if (toggle) {
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        menu.style.display = (menu.style.display === "block") ? "none" : "block";
+      });
+    }
+
+    // Demo del formulario (sin backend)
+    const form = document.getElementById("leadForm");
+    const note = document.getElementById("formNote");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      note.textContent = "Solicitud registrada (demo). En una web real, esto se enviaría a vuestro correo/CRM para agendar la demostración.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
